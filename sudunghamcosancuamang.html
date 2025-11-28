@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập mảng JavaScript</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .box { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; }
+        button { margin-top: 10px; }
+        pre { background: #f2f2f2; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Bài tập luyện tập mảng JavaScript</h1>
+
+<!-- =================== BÀI 1 =================== -->
+<div class="box">
+    <h2>Bài 1: Nối mảng thành chuỗi</h2>
+    <p>Mảng: ["Red", "Green", "White", "Black"]</p>
+    <button onclick="bai1()">Chạy</button>
+    <pre id="out1"></pre>
+</div>
+
+<!-- =================== BÀI 2 =================== -->
+<div class="box">
+    <h2>Bài 2: Chèn dấu "-" giữa các số chẵn</h2>
+    <input id="input2" placeholder="Nhập chuỗi số, ví dụ: 025468">
+    <button onclick="bai2()">Chạy</button>
+    <pre id="out2"></pre>
+</div>
+
+<!-- =================== BÀI 3 =================== -->
+<div class="box">
+    <h2>Bài 3: Đổi chữ thường ↔ chữ hoa</h2>
+    <input id="input3" placeholder="Nhập chuỗi, ví dụ: The Quick Brown Fox" style="width: 300px;">
+    <button onclick="bai3()">Chạy</button>
+    <pre id="out3"></pre>
+</div>
+
+<script>
+
+    // ===== BÀI 1 =====
+    function bai1() {
+        let myColor = ["Red", "Green", "White", "Black"];
+        document.getElementById("out1").textContent = myColor.join(",");
+    }
+
+    // ===== BÀI 2 =====
+    function bai2() {
+        let str = document.getElementById("input2").value.trim();
+        if (str === "") {
+            document.getElementById("out2").textContent = "Vui lòng nhập chuỗi số!";
+            return;
+        }
+
+        let result = "";
+
+        for (let i = 0; i < str.length - 1; i++) {
+            let current = str[i];
+            let next = str[i + 1];
+
+            result += current;
+
+            if (current % 2 === 0 && next % 2 === 0) {
+                result += "-";
+            }
+        }
+
+        result += str[str.length - 1];
+
+        document.getElementById("out2").textContent = result;
+    }
+
+    // ===== BÀI 3 =====
+    function bai3() {
+        let text = document.getElementById("input3").value;
+        if (text === "") {
+            document.getElementById("out3").textContent = "Vui lòng nhập chuỗi!";
+            return;
+        }
+
+        let result = "";
+
+        for (let char of text) {
+            if (char === char.toUpperCase()) {
+                result += char.toLowerCase();
+            } else {
+                result += char.toUpperCase();
+            }
+        }
+
+        document.getElementById("out3").textContent = result;
+    }
+
+</script>
+
+</body>
+</html>
